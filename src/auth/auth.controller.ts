@@ -6,7 +6,9 @@ import { RegisterUserDto } from './dto/registerUser.dto';
 export class AuthController {
     constructor(private readonly authService: AuthService) {}
     @Post('register')
-    register(@Body() registerUserBody: RegisterUserDto) {
-        return this.authService.registerUser(registerUserBody);
+    async register(@Body() registerUserBody: RegisterUserDto) {
+        return await this.authService.registerUser(registerUserBody);
     }
 }
+
+
